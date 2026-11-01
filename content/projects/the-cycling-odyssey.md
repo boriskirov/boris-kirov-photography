@@ -1,10 +1,10 @@
-# Lecoffeeride
+# The Cycling Odyssey
 
-Ardennes, Belgium 2026
+Locations included: Netherlands, Ardennes, Bulgaria, Nice,
 
 ## Cycling trip
 
-Founded in the Belgian Ardennes in 2018, Lecoffeeride is a place for cyclists to come together, share stories, and enjoy the simple pleasure of riding.
+Founded in the Belgian Ardennes in 2018, the cycling community behind this project brings cyclists together to share stories and enjoy the simple pleasure of riding.
 
 This was a long weekend experience that was shared between small group of friends who have not met each other, it was friends of friends. We rode through the beautiful Ardennes region, exploring its rolling hills, dense forests, and charming villages. Each day brought new adventures and unforgettable moments on the bike.
 
