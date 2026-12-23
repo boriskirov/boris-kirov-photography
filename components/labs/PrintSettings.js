@@ -1,45 +1,32 @@
 import { useEffect, useState } from "react";
-import { INKS } from "./image";
-import { PRESETS, SLIDERS } from "./presets";
 
-// Keep existing browser presets available after the rename.
-const STORAGE_KEY = "bkp-print-lab-v1";
-
-function readPresets() {
-  const values = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-  return Object.fromEntries(
-    Object.entries(values).filter(
-      ([, value]) =>
-        Array.isArray(value?.angles) &&
-        value.angles.length === 4 &&
-        value.angles.every(Number.isFinite) &&
-        SLIDERS.every(
-          ([key, , min, max]) =>
-            Number.isFinite(value[key]) &&
-            value[key] >= min &&
-            value[key] <= max,
-        ),
-    ),
-  );
-}
-
-function Presets({ settings, onChange }) {
+function Presets({ lab, settings, onChange, resetPlate }) {
+  const { storageKey, validPreset } = lab;
+  function apply(value) {
+    if (lab.resetPlateOnPreset) resetPlate();
+    onChange(value);
+  }
   const [saved, setSaved] = useState({});
   const [warning, setWarning] = useState("");
   useEffect(() => {
     try {
-      setSaved(readPresets());
+      const values = JSON.parse(localStorage.getItem(storageKey) || "{}");
+      setSaved(
+        Object.fromEntries(
+          Object.entries(values).filter(([, value]) => validPreset(value)),
+        ),
+      );
     } catch {
       setWarning("Could not read saved settings in this browser.");
     }
-  }, []);
+  }, [storageKey, validPreset]);
   const selected =
     Object.keys(saved).find((key) => saved[key] === settings) || "";
 
   function persist(next) {
     setSaved(next);
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      localStorage.setItem(storageKey, JSON.stringify(next));
       setWarning("");
     } catch {
       setWarning(
@@ -72,20 +59,17 @@ function Presets({ settings, onChange }) {
     <>
       <div className="os-lab-row">
         <h2 className="os-drawer-title">Print presets</h2>
-        <button
-          className="os-chrome-info"
-          onClick={() => onChange(PRESETS.magazine)}
-        >
+        <button className="os-chrome-info" onClick={() => apply(lab.initial)}>
           Reset
         </button>
       </div>
       <div className="os-lab-presets">
-        {Object.values(PRESETS).map((preset) => (
+        {Object.values(lab.presets).map((preset) => (
           <button
             key={preset.label}
             className="os-tree-row"
             aria-pressed={preset === settings}
-            onClick={() => onChange(preset)}
+            onClick={() => apply(preset)}
           >
             {preset.label}
           </button>
@@ -95,7 +79,7 @@ function Presets({ settings, onChange }) {
         <select
           aria-label="Saved presets"
           value={selected}
-          onChange={(e) => onChange(saved[e.target.value])}
+          onChange={(e) => apply(saved[e.target.value])}
         >
           <option value="" disabled>
             Saved settings
@@ -130,6 +114,9 @@ function Presets({ settings, onChange }) {
 }
 
 export default function PrintSettings({
+  lab,
+  children,
+  resetPlate,
   settings,
   onChange,
   size,
@@ -139,82 +126,18 @@ export default function PrintSettings({
   ow,
   oh,
 }) {
-  function slider([key, label, min, max, step, unit, hint]) {
-    const value = settings[key] + (unit === "%" ? "%" : " px");
-    return (
-      <div className="os-lab-control" key={key}>
-        <div className="os-lab-row">
-          <label htmlFor={key}>{label}</label>
-          <output htmlFor={key}>{value}</output>
-        </div>
-        <input
-          id={key}
-          type="range"
-          min={min}
-          max={max}
-          step={step}
-          value={settings[key]}
-          aria-valuetext={value}
-          title={hint || undefined}
-          onChange={(e) =>
-            onChange({ ...settings, [key]: Number(e.target.value) })
-          }
-        />
-      </div>
-    );
-  }
   return (
     <aside className="os-drawer os-lab-settings" aria-label="Print settings">
       <div className="os-drawer-body">
         <section>
-          <Presets settings={settings} onChange={onChange} />
+          <Presets
+            lab={lab}
+            settings={settings}
+            onChange={onChange}
+            resetPlate={resetPlate}
+          />
         </section>
-        <section>
-          <h2 className="os-drawer-title">Screen</h2>
-          {SLIDERS.slice(0, 5).map(slider)}
-          <div className="os-about-accordion">
-            <details>
-              <summary>Ink separation &amp; angles</summary>
-              {slider(SLIDERS[5])}
-              <div className="os-lab-row">
-                {INKS.map((ink, i) => (
-                  <label key={ink}>
-                    {ink[0]} (°)
-                    <input
-                      type="number"
-                      aria-label={ink + " angle in degrees"}
-                      min="0"
-                      max="179"
-                      key={settings.angles[i]}
-                      defaultValue={settings.angles[i]}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter") e.currentTarget.blur();
-                      }}
-                      onBlur={(e) => {
-                        const n = e.target.valueAsNumber;
-                        const angle = Number.isFinite(n)
-                          ? ((Math.round(n) % 180) + 180) % 180
-                          : settings.angles[i];
-                        e.target.value = angle;
-                        if (angle !== settings.angles[i])
-                          onChange({
-                            ...settings,
-                            angles: settings.angles.map((a, j) =>
-                              i === j ? angle : a,
-                            ),
-                          });
-                      }}
-                    />
-                  </label>
-                ))}
-              </div>
-            </details>
-          </div>
-        </section>
-        <section>
-          <h2 className="os-drawer-title">Paper &amp; ink</h2>
-          {SLIDERS.slice(6).map(slider)}
-        </section>
+        {children}
         <section>
           <h2 className="os-drawer-title">Export</h2>
           <div className="os-lab-row">
@@ -246,8 +169,8 @@ export default function PrintSettings({
             </p>
           )}
           <p className="os-empty">
-            Size scales both width and height. Exports are flattened RGB
-            simulations.
+            Size scales both width and height.{" "}
+            {lab.exportNote || "Exports are flattened RGB simulations."}
           </p>
         </section>
         <section>

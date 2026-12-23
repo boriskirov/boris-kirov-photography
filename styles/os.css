@@ -1070,7 +1070,7 @@ html[data-theme="light"] .os {
   }
 }
 
-/* Offset Lab uses the viewer, explorer controls and settings drawer. */
+/* Print tools share the viewer, explorer controls and settings drawer. */
 .os-lab,
 .os-lab-workspace {
   display: flex;
@@ -1159,6 +1159,44 @@ html[data-theme="light"] .os {
 
 .os-lab-settings label :is(input, select) {
   margin-top: 4px;
+}
+
+.os-lab-ink {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.os-lab-ink + .os-lab-ink {
+  border-top: var(--os-border);
+  padding-top: 12px;
+}
+
+.os-lab-ink [aria-pressed="true"] {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.os-lab-color {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  cursor: pointer;
+}
+
+.os-lab-settings .os-lab-color input {
+  margin: 0;
+  padding: 0;
+  width: 28px;
+  height: 28px;
+  background: var(--os-bg);
+  border: var(--os-border);
+  cursor: pointer;
+}
+
+.os-lab-control:has(input:disabled) {
+  opacity: 0.55;
 }
 
 .os-lab-presets {

@@ -75,14 +75,11 @@ export function drawOriginal(canvas, source, { rw, rh, region, ow, oh }) {
     );
 }
 
-export const INKS = ["Cyan", "Magenta", "Yellow", "Black"];
-
-export function download(blob, name, plate, format) {
-  const suffix = plate === "composite" ? "" : "-" + INKS[plate].toLowerCase();
+export function download(blob, name, suffix, format) {
   const link = document.createElement("a");
   link.download =
     name.replace(/\.[^.]+$/, "") +
-    "-print" +
+    "-" +
     suffix +
     (format === "image/jpeg" ? ".jpg" : ".png");
   const url = URL.createObjectURL(blob);

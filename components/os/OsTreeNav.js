@@ -37,6 +37,11 @@ const TREE = [
     label: "Tools",
     children: [
       { id: "offset-lab", label: "Offset Lab", href: "/tools/offset-lab" },
+      {
+        id: "risograph-lab",
+        label: "Risograph Lab",
+        href: "/tools/risograph-lab",
+      },
     ],
   },
   { id: "about", label: "About", href: "/about" },

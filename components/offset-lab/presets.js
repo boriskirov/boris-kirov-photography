@@ -79,3 +79,17 @@ export const SLIDERS = [
   ["warmth", "Paper warmth", 0, 60, 1, "%", ""],
   ["grain", "Paper grain", 0, 30, 1, "%", ""],
 ];
+
+export const INKS = ["Cyan", "Magenta", "Yellow", "Black"];
+
+export function validPreset(value) {
+  return (
+    Array.isArray(value?.angles) &&
+    value.angles.length === 4 &&
+    value.angles.every(Number.isFinite) &&
+    SLIDERS.every(
+      ([key, , min, max]) =>
+        Number.isFinite(value[key]) && value[key] >= min && value[key] <= max,
+    )
+  );
+}

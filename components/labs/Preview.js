@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import { INKS } from "./image";
 
 const clamp = (value) => Math.min(1, Math.max(0, value));
 
@@ -23,13 +22,15 @@ function Switch({ label, choices, value, onChange }) {
 export default function Preview({
   renderer,
   source,
+  view,
+  setView,
+  plates,
   plate,
   setPlate,
   center,
   setCenter,
 }) {
   const { frame, print, original, busy, progress } = renderer;
-  const [view, setView] = useState("Print");
   const [split, setSplit] = useState(50);
   const target = useRef({ x: 0.5, y: 0.5 });
   const drag = useRef(null);
@@ -98,15 +99,12 @@ export default function Preview({
         <select
           aria-label="Ink plate"
           value={plate}
-          onChange={(e) => {
-            setPlate(e.target.value);
-            if (view === "Original") setView("Print");
-          }}
+          onChange={(e) => setPlate(e.target.value)}
         >
           <option value="composite">All inks</option>
-          {INKS.map((ink, i) => (
-            <option key={ink} value={i}>
-              {ink} plate
+          {plates.map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
             </option>
           ))}
         </select>

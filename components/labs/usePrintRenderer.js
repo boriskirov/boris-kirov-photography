@@ -14,6 +14,7 @@ function previewRegion(ow, oh, center) {
 }
 
 export default function usePrintRenderer(
+  lab,
   source,
   settings,
   plate,
@@ -65,7 +66,7 @@ export default function usePrintRenderer(
       const { buffer } = canvas
         .getContext("2d")
         .getImageData(0, 0, sw, sh).data;
-      worker = new Worker(new URL("./renderer.worker.js", import.meta.url));
+      worker = lab.createWorker();
       worker.onerror = fail;
       worker.onmessage = ({ data }) => {
         if (disposed) return;
@@ -92,7 +93,13 @@ export default function usePrintRenderer(
             out.toBlob(
               (blob) => {
                 if (disposed) return;
-                if (blob) download(blob, name, data.plate, exportFormat);
+                if (blob)
+                  download(
+                    blob,
+                    name,
+                    lab.exportSuffix(data.plate),
+                    exportFormat,
+                  );
                 else
                   setError(
                     "Could not encode the export. Try a smaller output size.",
@@ -139,7 +146,7 @@ export default function usePrintRenderer(
       fail();
     }
     return stop;
-  }, [source]);
+  }, [source, lab]);
 
   useEffect(() => {
     if (!source) return;
