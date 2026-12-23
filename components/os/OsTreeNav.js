@@ -32,6 +32,13 @@ const TREE = [
       href: `/shop/${item.slug}`,
     })),
   },
+  {
+    id: "tools",
+    label: "Tools",
+    children: [
+      { id: "offset-lab", label: "Offset Lab", href: "/tools/offset-lab" },
+    ],
+  },
   { id: "about", label: "About", href: "/about" },
 ];
 
@@ -51,6 +58,7 @@ export default function OsTreeNav({ onNavigate }) {
       stills: prev.stills || folderShouldExpand(path, "stills"),
       projects: prev.projects || folderShouldExpand(path, "projects"),
       shop: prev.shop || folderShouldExpand(path, "shop"),
+      tools: prev.tools || folderShouldExpand(path, "tools"),
     }));
   }, [path]);
 
@@ -94,9 +102,11 @@ export default function OsTreeNav({ onNavigate }) {
                       >
                         <span className="os-tree-guide" aria-hidden="true" />
                         <span className="os-tree-label">{child.label}</span>
-                        <span className="os-tree-count">
-                          {child.count === 0 ? "•" : child.count}
-                        </span>
+                        {child.count != null && (
+                          <span className="os-tree-count">
+                            {child.count === 0 ? "•" : child.count}
+                          </span>
+                        )}
                       </Link>
                     );
                   })}

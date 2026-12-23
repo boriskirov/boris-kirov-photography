@@ -6,6 +6,7 @@ const SECTION_LABELS = {
   stills: "Stills",
   projects: "Projects",
   shop: "Shop",
+  tools: "Tools",
 };
 
 function getCrumbs(path, title) {
@@ -23,6 +24,7 @@ function getCrumbs(path, title) {
 
 export default function OsChrome({
   title,
+  actions = null,
   hasInfo = false,
   infoOpen = false,
   onToggleInfo,
@@ -74,6 +76,8 @@ export default function OsChrome({
             </ol>
           </nav>
         )}
+
+        {actions}
 
         {seeMoreHref && (
           <Link href={seeMoreHref} className="os-chrome-info">

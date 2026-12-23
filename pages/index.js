@@ -1,9 +1,6 @@
 import OsImageCollection from "../components/os/OsImageCollection";
 import OsShell from "../components/os/OsShell";
-import { PROJECTS } from "../lib/projects";
-import { STILLS } from "../lib/stills";
-
-const INDEX_IMAGES = [...STILLS.images, ...PROJECTS.flatMap((item) => item.images)];
+import { INDEX_IMAGES } from "../lib/index-images";
 
 export default function Home() {
   return (

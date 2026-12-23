@@ -1069,3 +1069,247 @@ html[data-theme="light"] .os {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* Offset Lab uses the viewer, explorer controls and settings drawer. */
+.os-lab,
+.os-lab-workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+.os-lab-workspace {
+  flex-direction: column;
+  position: relative;
+}
+
+.os-lab-workspace.is-dragging,
+.os-lab .os-tree-row[aria-pressed="true"] {
+  background: var(--os-active);
+  font-weight: 600;
+}
+
+.os-lab .os-tree-row {
+  height: 100%;
+  justify-content: center;
+  padding: 0 8px;
+}
+
+.os-lab-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.os-lab-row label,
+.os-lab-row select,
+.os-lab input[type="range"] {
+  flex: 1;
+  min-width: 0;
+}
+
+.os-lab select,
+.os-lab input[type="number"] {
+  display: block;
+  width: 100%;
+  height: 28px;
+  padding: 0 4px;
+  background: var(--os-bg);
+  color: var(--os-text);
+  border: var(--os-border);
+  border-radius: 0;
+  font: inherit;
+}
+
+.os-lab input[type="range"] {
+  width: 100%;
+  display: block;
+  margin: 4px 0 0;
+  accent-color: var(--os-text);
+  cursor: pointer;
+}
+
+.os-lab button:disabled,
+.os-lab-actions button:disabled {
+  opacity: 0.55;
+  text-decoration: none;
+  cursor: default;
+}
+
+.os-lab .os-lab-settings {
+  position: static;
+  flex: 0 0 var(--os-nav-width);
+  width: var(--os-nav-width);
+  max-width: none;
+}
+
+.os-lab-settings .os-drawer-body {
+  padding: 0;
+}
+
+.os-lab-settings section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px;
+  border-bottom: var(--os-border);
+}
+
+.os-lab-settings label :is(input, select) {
+  margin-top: 4px;
+}
+
+.os-lab-presets {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 28px;
+  border: var(--os-border);
+}
+
+.os-lab-settings .os-about-accordion {
+  margin: 0;
+}
+
+.os-lab-settings details,
+.os-lab-settings section:last-child {
+  border-bottom: 0;
+}
+
+.os-lab-settings summary {
+  padding: 12px 0 0;
+}
+
+.os-lab-settings details[open] > * + * {
+  margin-top: 12px;
+}
+
+.os-lab-toolbar {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.os-lab-toolbar .os-tree-row {
+  width: auto;
+}
+
+.os-lab-toolbar select {
+  width: auto;
+  margin-left: auto;
+}
+
+.os-lab-stage {
+  container-type: size;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  margin: 16px;
+}
+
+.os-lab-frame {
+  position: relative;
+  user-select: none;
+  cursor: zoom-in;
+}
+
+.os-lab-frame canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.os-lab-frame[data-mode="detail"] {
+  touch-action: none;
+  cursor: grab;
+}
+
+.os-lab-frame[data-mode="compare"] {
+  touch-action: none;
+  cursor: ew-resize;
+}
+
+.os-lab-divider {
+  position: absolute;
+  inset-block: 0;
+  border-left: 1px solid var(--os-text);
+  border-right: 1px solid var(--os-bg);
+}
+
+.os-lab-compare {
+  padding: 0 16px 12px;
+}
+
+.os-lab .os-viewer-footer {
+  position: static;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1020px) {
+  .os:has(.os-lab) {
+    height: 100dvh;
+  }
+
+  .os-lab {
+    flex-direction: column;
+  }
+
+  .os-lab .os-lab-settings {
+    flex: 1 1 50%;
+    width: 100%;
+    border-left: none;
+    border-top: var(--os-border);
+  }
+
+  .os-lab-workspace {
+    flex: 1 1 50%;
+  }
+
+  .os-lab-toolbar {
+    padding: 8px 12px;
+  }
+
+  .os-lab-stage {
+    margin: 8px 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .os-chrome-top:has(.os-lab-actions) {
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+
+  .os-lab-actions {
+    flex-basis: 100%;
+  }
+
+  .os-lab-actions span {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .os-lab-toolbar select {
+    order: 1;
+    width: 100%;
+  }
+
+  .os-lab-toolbar .os-tree-row {
+    padding: 0 6px;
+  }
+}
+
+@media (max-height: 520px) and (max-width: 1020px) {
+  .os-lab {
+    overflow: auto;
+  }
+
+  .os-lab-workspace,
+  .os-lab .os-lab-settings {
+    flex: none;
+    height: 100%;
+  }
+}
