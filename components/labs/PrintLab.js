@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import OsShell from "../os/OsShell";
 import OsImageIcon from "../os/OsImageIcon";
 import PrintSettings from "./PrintSettings";
+import LabResizer from "./LabResizer";
 import Preview from "./Preview";
 import usePrintRenderer from "./usePrintRenderer";
 import { openPhoto } from "./image";
@@ -20,6 +21,7 @@ export default function PrintLab({ lab, Controls }) {
   const [opening, setOpening] = useState(false);
   const [error, setError] = useState("");
   const [dragging, setDragging] = useState(false);
+  const [previewShare, setPreviewShare] = useState(50);
   const renderer = usePrintRenderer(lab, source, settings, plate, size, center);
   const exporting = renderer.progress !== null;
 
@@ -118,7 +120,7 @@ export default function PrintLab({ lab, Controls }) {
         ),
       }}
     >
-      <div className="os-lab">
+      <div className="os-lab" style={{ "--lab-preview-share": previewShare }}>
         <input
           hidden
           ref={input}
@@ -132,6 +134,7 @@ export default function PrintLab({ lab, Controls }) {
           }}
         />
         <div
+          id="lab-preview"
           className={"os-lab-workspace" + (dragging ? " is-dragging" : "")}
           onDragOver={(e) => {
             e.preventDefault();
@@ -182,6 +185,7 @@ export default function PrintLab({ lab, Controls }) {
             </div>
           )}
         </div>
+        <LabResizer value={previewShare} onChange={setPreviewShare} />
         <PrintSettings
           lab={lab}
           settings={settings}
