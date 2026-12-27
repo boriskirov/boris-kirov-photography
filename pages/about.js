@@ -196,6 +196,25 @@ export default function About() {
             </p>
           </details>
           <details>
+            <summary>Newsletter</summary>
+            <p>
+              I write only when I feel like it.
+              <br />
+              Sometimes a random post about everyday life, other times a season
+              based daily posts accompanied by images. If you want to have a
+              read go to{" "}
+              <a
+                href="https://daynotes.pika.page/"
+                className="os-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                my Pika page
+              </a>
+              .
+            </p>
+          </details>
+          <details>
             <summary>Clients, features and mentions</summary>
             <ClientMentions />
           </details>
